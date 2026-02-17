@@ -94,7 +94,7 @@ export function PitchRecommendationSection({ pitch, prospectName }: PitchRecomme
 
                         <Button
                             onClick={() => copyToClipboard(pitch.primary_pitch_angle.core_claim, 'primary')}
-                            className="w-full btn-premium text-primary-foreground"
+                            className="w-full"
                         >
                             {copiedPrimary ? (
                                 <>

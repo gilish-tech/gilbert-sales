@@ -102,7 +102,7 @@ export function ProfileCard({ profile, index }: { profile: Profile; index?: numb
             transition={{ delay: index ? index * 0.05 : 0 }}
         >
             <Link href={`/profiles/${profile.profile_id}`}>
-                <div className="group relative h-full rounded-2xl bg-card border border-border backdrop-blur-sm p-5 hover:border-primary/50 hover:shadow-primary transition-all duration-300 hover-lift">
+                <div className="group relative h-full rounded-2xl bg-card border border-border p-5 hover:border-primary/50 hover:shadow-primary transition-all duration-300">
                     <div className="flex justify-between items-start mb-4">
                         <div className={`h-12 w-12 rounded-xl ${isCompanyOnly
                             ? "bg-gradient-to-br from-emerald-500 to-teal-600"

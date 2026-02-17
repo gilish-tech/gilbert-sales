@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/lib/store";
-import { LayoutDashboard, Users, UserCog, LogOut, X, Sparkles, Box } from "lucide-react";
+import { LayoutDashboard, Users, UserCog, LogOut, X, Briefcase, ExternalLink, Box } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { motion } from "framer-motion";
@@ -72,15 +72,15 @@ export function Sidebar() {
                     !isSidebarOpen && "-translate-x-full md:translate-x-0"
                 )}
             >
-                <div className="h-full bg-card/95 dark:bg-card/90 backdrop-blur-2xl border-r border-border flex flex-col shadow-elevated">
+                <div className="h-full bg-card border-r border-border flex flex-col">
                     {/* Header */}
                     <div className="flex h-20 items-center justify-between px-6 border-b border-border">
-                        <Link href="/" className="flex items-center gap-3 font-bold text-2xl tracking-tight group">
-                            <div className="p-2 bg-gradient-to-br from-primary to-accent rounded-xl shadow-primary group-hover:shadow-lg transition-all duration-300 group-hover:scale-110">
+                        <Link href="/" className="flex items-center gap-3 font-bold text-2xl tracking-tight">
+                            <div className="p-2 bg-primary rounded-lg">
                                 <Box className="w-5 h-5 text-primary-foreground" />
                             </div>
-                            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                                LinkedLin
+                            <span className="text-foreground">
+                                Gilbert-tech
                             </span>
                         </Link>
                         <Button variant="ghost" size="icon" className="md:hidden hover:bg-primary/10" onClick={closeSidebar}>
@@ -102,7 +102,7 @@ export function Sidebar() {
                                     {isActive && (
                                         <motion.div
                                             layoutId="activeNav"
-                                            className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 rounded-xl shadow-primary"
+                                            className="absolute inset-0 bg-primary/10 border border-primary/20 rounded-lg"
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
@@ -129,25 +129,38 @@ export function Sidebar() {
 
                     {/* Footer */}
                     <div className="p-4 space-y-3 border-t border-border">
-                        {/* Pro Plan Card */}
-                        <div className="relative overflow-hidden rounded-2xl p-4 border border-primary/20 bg-gradient-to-br from-primary/5 via-accent/5 to-primary/5 hover-lift">
-                            <div className="absolute inset-0 bg-gradient-mesh opacity-50" />
-                            <div className="relative">
-                                <div className="flex items-center gap-2 mb-2 text-primary text-sm font-semibold">
-                                    <Sparkles className="w-4 h-4" />
-                                    Pro Plan
+                        {/* Hire Me Portfolio Card */}
+                        <a
+                            href="https://gilbert-diamond-portfolio.vercel.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block"
+                        >
+                            <motion.div
+                                whileHover={{ scale: 1.02 }}
+                                className="rounded-lg p-4 border border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/30 transition-all duration-200 group cursor-pointer"
+                            >
+                                <div className="flex items-center gap-2 mb-3">
+                                    <div className="p-1.5 bg-primary/20 rounded-md">
+                                        <Briefcase className="w-4 h-4 text-primary" />
+                                    </div>
+                                    <div>
+                                        <div className="text-primary text-sm font-semibold">GILBERT N. DIAMOND</div>
+                                        <div className="text-xs text-muted-foreground">Software Developer</div>
+                                    </div>
                                 </div>
-                                <p className="text-xs text-muted-foreground mb-3">
-                                    Get advanced company intel and AI pitches.
+                                <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+                                    Full-stack developer specializing in Next.js, FastAPI, LangGraph, and LangChain. Building intelligent, scalable web applications with AI automation.
                                 </p>
                                 <Button
                                     size="sm"
-                                    className="w-full btn-premium text-primary-foreground shadow-primary border-0"
+                                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                                 >
-                                    Upgrade Now
+                                    Hire Me
+                                    <ExternalLink className="ml-2 h-3 w-3" />
                                 </Button>
-                            </div>
-                        </div>
+                            </motion.div>
+                        </a>
 
                         {/* Theme Toggle & Logout */}
                         <div className="flex items-center gap-2">

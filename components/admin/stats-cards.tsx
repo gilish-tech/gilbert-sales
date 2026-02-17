@@ -41,7 +41,7 @@ function StatCard({ title, value, icon, trend, gradient, delay = 0 }: StatCardPr
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay, duration: 0.5 }}
-            className="group relative rounded-2xl bg-card border border-border p-6 hover:border-primary/50 hover:shadow-primary transition-all duration-300 hover-lift"
+            className="group relative rounded-2xl bg-card border border-border p-6 hover:border-primary/50 hover:shadow-primary transition-all duration-300"
         >
             <div className="flex items-start justify-between mb-4">
                 <div className={`h-12 w-12 rounded-xl ${gradient} p-[2px]`}>
@@ -89,7 +89,7 @@ function ProfileStatusCard({ stats, delay = 0 }: ProfileStatusCardProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay, duration: 0.5 }}
-            className="group relative rounded-2xl bg-card border border-border p-6 hover:border-primary/50 hover:shadow-primary transition-all duration-300 hover-lift"
+            className="group relative rounded-2xl bg-card border border-border p-6 hover:border-primary/50 hover:shadow-primary transition-all duration-300"
         >
             <div className="flex items-start justify-between mb-4">
                 <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-accent p-[2px]">
